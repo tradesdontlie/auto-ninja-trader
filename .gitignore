@@ -1,0 +1,9 @@
+*.tsv
+*.log
+logs/
+best_practices_cache/
+Results/
+*.signal
+__pycache__/
+.pytest_cache/
+.env

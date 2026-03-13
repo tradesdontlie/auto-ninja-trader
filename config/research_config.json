@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "profitFactorThreshold": 1.3,
+    "sharpeRatioThreshold": 0.8,
+    "maxDrawdownThreshold": 0.25
+  },
+  "iteration": {
+    "maxIterationsPerIdea": 5,
+    "consecutiveFailureLimit": 3
+  },
+  "timeouts": {
+    "experimentBudgetMinutes": 5,
+    "maxContinuousRunHours": 10
+  },
+  "paths": {
+    "nt8BridgePath": "C:\\Users\\babco\\zenom-strategies\\NT8Bridge",
+    "strategiesPath": "C:\\Users\\babco\\auto-research-trading\\strategies",
+    "ideasPath": "C:\\Users\\babco\\auto-research-trading\\ideas",
+    "resultsPath": "C:\\Users\\babco\\auto-research-trading",
+    "logsPath": "C:\\Users\\babco\\auto-research-trading\\logs"
+  }
+}
