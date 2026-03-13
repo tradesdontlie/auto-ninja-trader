@@ -26,7 +26,7 @@ class NT8BridgeWrapper:
     def __init__(self, nt8_bridge_path: str, config_path: str):
         """
         Args:
-            nt8_bridge_path: Path to NT8Bridge directory (e.g. C:\Users\babco\zenom-strategies\NT8Bridge)
+            nt8_bridge_path: Path to NT8Bridge directory (e.g. C:/Users/babco/zenom-strategies/NT8Bridge)
             config_path: Path to the auto-research config.json for NT8Bridge params
         """
         self.nt8_bridge_path = Path(nt8_bridge_path)
