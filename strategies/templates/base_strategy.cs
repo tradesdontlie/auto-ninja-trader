@@ -7,7 +7,7 @@ using NinjaTrader.NinjaScript.Indicators;
 
 namespace NinjaTrader.NinjaScript.Strategies
 {
-    public class BaseStrategy : Strategy
+    public class AutoResearchBase : Strategy
     {
         private EMA _emaFast;
         private EMA _emaSlow;
@@ -34,7 +34,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (State == State.SetDefaults)
             {
                 Description = "Auto-research generated strategy";
-                Name = "BaseStrategy";
+                Name = "AutoResearchBase";
                 Calculate = Calculate.OnBarClose;
                 EntriesPerDirection = 1;
                 EntryHandling = EntryHandling.AllEntries;
@@ -56,7 +56,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
             else if (State == State.Terminated)
             {
-                BacktestBridgeReporter.WriteResults(this);
+                AddOns.BacktestBridgeReporter.WriteResults(this);
             }
         }
 
