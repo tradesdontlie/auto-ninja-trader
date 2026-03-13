@@ -24,8 +24,7 @@ class AutoResearch:
         self.logger = ResultsLogger(config["paths"]["resultsPath"])
         self.context7 = Context7Client()
         self.nt8_bridge = NT8BridgeWrapper(
-            nt8_bridge_path=config["paths"]["nt8BridgePath"],
-            config_path=os.path.join(config["paths"]["nt8BridgePath"], "Config", "config.json")
+            nt8_bridge_path=config["paths"]["nt8BridgePath"]
         )
         self.generator = StrategyGenerator(
             template_path=os.path.join(config["paths"]["strategiesPath"], "templates", "base_strategy.cs"),
@@ -35,14 +34,17 @@ class AutoResearch:
         self.start_time = time.time()
         self.consecutive_failures = 0
 
-    def pick_next_idea(self) -> Optional[Dict[str, Any]]:
+    def pick_next_idea(self, exclude: set = None) -> Optional[Dict[str, Any]]:
         """Pick the next unprocessed idea from the ideas directory."""
+        exclude = exclude or set()
         ideas_path = Path(self.config["paths"]["ideasPath"])
         if not ideas_path.exists():
             return None
 
         for md_file in sorted(ideas_path.glob("*.md")):
             idea_id = md_file.stem
+            if idea_id in exclude:
+                continue
             # Skip already-promising ideas
             best = self.logger.get_best_result(idea_id)
             if best and best.get("status") == "promising":
@@ -108,7 +110,7 @@ class AutoResearch:
                     "idea_id": idea["id"],
                     "iteration": iteration,
                     "status": "backtest_failed",
-                    "backtest_errors": "No result returned"
+                    "backtest_errors": self.nt8_bridge.last_error or "No result returned"
                 })
                 self.consecutive_failures += 1
 
@@ -149,7 +151,8 @@ class AutoResearch:
         dd_threshold = self.config["metrics"]["maxDrawdownThreshold"]
 
         if result.profit_factor >= pf_threshold and result.sharpe_ratio >= sharpe_threshold:
-            if abs(result.max_drawdown) / 25000 > dd_threshold:  # drawdown as % of starting capital
+            starting_capital = self.config["metrics"].get("startingCapital", 25000)
+            if abs(result.max_drawdown) / starting_capital > dd_threshold:
                 return {
                     "status": "high_drawdown",
                     "notes": f"PF={result.profit_factor:.2f}, Sharpe={result.sharpe_ratio:.2f}, DD={result.max_drawdown:.0f}"
@@ -173,9 +176,10 @@ class AutoResearch:
     def run(self) -> None:
         """Main research loop — processes one idea at a time."""
         print(f"Auto-research started at {datetime.now().isoformat()}")
+        processed = set()
 
         while True:
-            idea = self.pick_next_idea()
+            idea = self.pick_next_idea(exclude=processed)
             if not idea:
                 print("No more ideas to process.")
                 break
@@ -196,6 +200,7 @@ class AutoResearch:
             print("Running experiments...")
             outcome = self.run_experiments(idea, strategy_file)
 
+            processed.add(idea["id"])
             print(f"\nIdea '{idea['id']}' outcome: {outcome['status']}")
 
             if outcome["status"] == "promising":

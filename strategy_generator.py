@@ -63,10 +63,9 @@ class StrategyGenerator:
         return str(output_file)
 
     def _sanitize_class_name(self, name: str) -> str:
-        """Convert idea name to valid C# class name."""
-        # Remove non-alphanumeric except spaces
+        """Convert idea name to valid C# class name (PascalCase)."""
+        name = name.replace('_', ' ')
         name = re.sub(r'[^a-zA-Z0-9\s]', '', name)
-        # PascalCase: capitalize each word, join with underscore removed
         parts = name.split()
         return ''.join(word.capitalize() for word in parts)
 

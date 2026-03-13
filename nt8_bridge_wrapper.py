@@ -23,16 +23,15 @@ class BacktestResult:
 class NT8BridgeWrapper:
     """Wrapper for NT8Bridge backtest automation."""
 
-    def __init__(self, nt8_bridge_path: str, config_path: str):
+    def __init__(self, nt8_bridge_path: str):
         """
         Args:
-            nt8_bridge_path: Path to NT8Bridge directory (e.g. C:/Users/babco/zenom-strategies/NT8Bridge)
-            config_path: Path to the auto-research config.json for NT8Bridge params
+            nt8_bridge_path: Path to NT8Bridge directory
         """
         self.nt8_bridge_path = Path(nt8_bridge_path)
-        self.config_path = Path(config_path)
         self.run_backtest_script = self.nt8_bridge_path / "run_backtest.py"
         self.results_dir = self.nt8_bridge_path / "Results"
+        self.last_error = None
 
     def run_backtest(self, strategy_file: str, timeout_seconds: int = 300) -> Optional[BacktestResult]:
         """
@@ -62,11 +61,14 @@ class NT8BridgeWrapper:
             )
 
             if result.returncode != 0:
+                self.last_error = result.stderr or result.stdout
                 return None
 
         except subprocess.TimeoutExpired:
+            self.last_error = "Backtest timed out"
             return None
         except FileNotFoundError:
+            self.last_error = f"Script not found: {self.run_backtest_script}"
             return None
 
         # Find newly created result file
