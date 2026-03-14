@@ -1,0 +1,18 @@
+{
+  "strategyAnalyzer": {
+    "symbol": "ES 03-26",
+    "barsPeriod": "5 Minute",
+    "startDate": "2024-01-01",
+    "endDate": "2024-12-31",
+    "startingCapital": 25000,
+    "commission": 4.04,
+    "slippage": 2
+  },
+  "automation": {
+    "compileWaitSeconds": 15,
+    "backtestTimeoutSeconds": 600,
+    "resultWaitTimeoutSeconds": 300,
+    "skipConfigure": false
+  },
+  "strategyParameters": {}
+}

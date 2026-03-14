@@ -41,7 +41,7 @@ You are an autonomous trading strategy research agent. Your job is to:
 
 | Failure Mode | Action |
 |--------------|--------|
-| Compile error | Fix syntax, retry once, then abort idea |
+| Compile error | Read the structured error output (file, line, code, message). Query Context7 with the error code and NinjaScript context to understand the fix. Apply the fix and retry. If it fails 3 times, abort idea. |
 | Backtest timeout | Log, reset, continue to next iteration |
 | NT8 window not found | STOP and alert human |
 | NaN in results | Log, discard iteration, continue |

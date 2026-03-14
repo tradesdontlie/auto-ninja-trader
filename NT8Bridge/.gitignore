@@ -1,0 +1,32 @@
+# ============================================================
+# STRATEGY FILES — NEVER COMMIT PERSONAL STRATEGIES
+# ============================================================
+Strategies/
+*.cs.bak
+
+# Backtest results and logs
+*.log
+results/
+reports/
+output/
+.deployed/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Personal config
+Config/personal*
+Config/live*
+*.env
+.env
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDE
+.vscode/
+.idea/

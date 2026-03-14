@@ -1,0 +1,12 @@
+{
+  "poll_interval_seconds": 15,
+  "max_retries": 10,
+  "retry_delay_seconds": 30,
+  "retry_backoff_multiplier": 1.5,
+  "max_retry_delay_seconds": 300,
+  "monitor_log_files": true,
+  "log_tail_lines": 50,
+  "connections_to_monitor": [],
+  "reactivate_strategies": true,
+  "notify_on_reconnect": false
+}
