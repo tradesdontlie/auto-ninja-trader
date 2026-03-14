@@ -13,7 +13,7 @@ To set up a new experiment:
    - `strategies/templates/base_strategy.cs` — the template. Every strategy must follow this exact structure.
    - `ideas/` — directory of trading ideas to explore.
    - `config/config.json` — backtest configuration (instrument, dates, bars period, strategy parameters).
-4. **Verify NT8Bridge is accessible**: Check that `C:\Users\babco\zenom-strategies\NT8Bridge\run_backtest.py` exists.
+4. **Verify NT8Bridge is accessible**: Check that `C:\Users\babco\auto-research-trading\NT8Bridge\run_backtest.py` exists.
 5. **Check results.tsv**: If it exists, read it — you may be resuming a previous session. If it doesn't exist, create it with just the header row.
 6. **Confirm and go**: If the human is present, confirm. If launched with `-p`, start immediately.
 
@@ -46,14 +46,14 @@ The git branch is your research trail. Every commit on the branch represents an 
 
 ## What you CANNOT modify
 
-- Anything in `C:\Users\babco\zenom-strategies\NT8Bridge\`. Read-only infrastructure.
+- Anything in `C:\Users\babco\auto-research-trading\NT8Bridge\`. Read-only infrastructure.
 - `strategies/templates/` — read-only reference.
 - Python harness files (`auto_research.py`, `results_logger.py`, `context7_client.py`, `strategy_generator.py`, `nt8_bridge_wrapper.py`).
 
 ## Running a backtest
 
 ```bash
-cp /c/Users/babco/auto-research-trading/config/config.json /c/Users/babco/zenom-strategies/NT8Bridge/Config/config.json && cd /c/Users/babco/zenom-strategies/NT8Bridge && python run_backtest.py "C:\Users\babco\auto-research-trading\strategies\{StrategyName}.cs" > /c/Users/babco/auto-research-trading/run.log 2>&1
+cp /c/Users/babco/auto-research-trading/config/config.json /c/Users/babco/auto-research-trading/NT8Bridge/Config/config.json && cd /c/Users/babco/auto-research-trading/NT8Bridge && python run_backtest.py "C:\Users\babco\auto-research-trading\strategies\{StrategyName}.cs" > /c/Users/babco/auto-research-trading/run.log 2>&1
 ```
 
 Read results: `grep "Profit Factor:\|Sharpe Ratio:\|Max Drawdown:\|Total Trades:" /c/Users/babco/auto-research-trading/run.log`
